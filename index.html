@@ -1866,6 +1866,129 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
   border-radius: 12px;
 }
 
+/* === QUICK EXAM & CROSS-CHAPTER MODES === */
+.quick-modes-panel {
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+.qm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.qm-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 560;
+}
+.qm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.qm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 13px;
+  padding: 13px 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+.qm-card:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.qm-card strong {
+  font-size: 0.92rem;
+  font-weight: 780;
+  line-height: 1.25;
+}
+.qm-card > span:last-child {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.qm-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+.qm-card.is-exam {
+  background: linear-gradient(135deg, var(--forest) 0%, #1c5442 100%);
+  border-color: var(--forest);
+  color: #fff;
+}
+.qm-card.is-exam .qm-badge {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.qm-card.is-exam > span:last-child {
+  color: #d8eadf;
+}
+.qm-card.is-lecture {
+  background: var(--amber-bg);
+  border-color: var(--gold-border);
+  color: var(--ink);
+}
+.qm-card.is-lecture .qm-badge {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.qm-card.is-leak {
+  background: var(--rose);
+  border-color: var(--rose-border);
+  color: var(--ink);
+}
+.qm-card.is-leak .qm-badge {
+  background: #fff;
+  color: var(--red);
+  border: 1px solid var(--rose-border);
+}
+.shortcut-lecture {
+  background: var(--amber-bg);
+  border-color: var(--gold-border);
+}
+.shortcut-leak {
+  background: var(--rose);
+  border-color: var(--rose-border);
+}
+.shortcut-leak strong {
+  color: var(--red);
+}
+.mts-card.is-leak {
+  background: var(--rose);
+  border-color: var(--rose-border);
+}
+.mts-card.is-leak strong {
+  color: var(--red);
+}
+.tag-timer {
+  color: var(--forest);
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  font-variant-numeric: tabular-nums;
+}
+.tag-ch {
+  color: var(--forest);
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+}
+
 @media (max-width: 720px) {
   .mobile-only {
     display: block;
@@ -2404,6 +2527,38 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
     padding: 6px 11px;
     font-size: 0.8rem;
   }
+  .quick-modes-panel {
+    padding: 13px 12px;
+    margin-top: 10px;
+  }
+  .qm-head {
+    margin-bottom: 9px;
+  }
+  .qm-head h2 {
+    font-size: 0.98rem;
+  }
+  .qm-sub {
+    font-size: 0.74rem;
+  }
+  .qm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .qm-card {
+    padding: 11px 11px;
+    min-height: 48px;
+    border-radius: 12px;
+  }
+  .qm-card.is-exam {
+    grid-column: 1 / -1;
+    padding: 12px 13px;
+  }
+  .qm-card strong {
+    font-size: 0.86rem;
+  }
+  .qm-card > span:last-child {
+    font-size: 0.73rem;
+  }
 }
 
 @media print {
@@ -2445,7 +2600,9 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
       <a class="shortcut shortcut-essays" id="open-essays-pdf" target="_blank" rel="noopener"><strong>96 Câu Tự luận Tách Ý (PDF) ↗</strong><span>Lý thuyết + Ngọc Linh &amp; Hạnh + Case</span></a>
       <button type="button" class="shortcut" id="sample-1"><strong>Đề mẫu 1 · ABC Hotel</strong><span>3 câu + viết giải thích EN</span></button>
       <button type="button" class="shortcut" id="sample-2"><strong>Đề mẫu 2 · ABC Manufacturing</strong><span>3 câu + viết giải thích EN</span></button>
-      <button type="button" class="shortcut" id="mixed"><strong>Thi thử 6 câu · Ch.1-6</strong><span>Trộn 1 câu/chương · 0,5đ/câu</span></button>
+      <button type="button" class="shortcut" id="mixed"><strong>Thi thử 6 câu xáo trộn</strong><span>1 câu/chương · Ẩn chương · 0,5đ/câu</span></button>
+      <button type="button" class="shortcut shortcut-lecture" id="all-lecture"><strong>Câu cô chọn · 6 chương</strong><span id="all-lecture-sub">48 câu cô chốt · 0/48 đúng</span></button>
+      <button type="button" class="shortcut shortcut-leak" id="all-leak"><strong>Đề Leak · 6 chương</strong><span id="all-leak-sub">38 câu đề NEU · 0/38 đúng</span></button>
       <button type="button" class="shortcut" id="full-review"><strong>Tổng ôn 18 câu · Ch.1-6</strong><span>3 câu/chương · Giải thích ngay</span></button>
       <button type="button" class="shortcut" id="all-wrong" disabled><strong>Ôn lại câu sai</strong><span id="wrong-total">0 câu cần ôn</span></button>
       <button type="button" class="shortcut shortcut-danger" id="reset-progress">Đặt lại tiến độ</button>
@@ -2479,6 +2636,30 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
         </div>
       </div>
 
+      <section class="panel quick-modes-panel" aria-labelledby="quick-modes-heading">
+        <div class="qm-head">
+          <h2 id="quick-modes-heading">Luyện nhanh tổng 6 chương</h2>
+          <span class="qm-sub">Bốc đề mới không trùng lượt trước · Tiến độ tự lưu</span>
+        </div>
+        <div class="qm-grid">
+          <button type="button" class="qm-card is-exam" id="home-mixed">
+            <span class="qm-badge">Đề thi thử</span>
+            <strong>Thi thử 6 câu xáo trộn</strong>
+            <span>1 câu/chương · Ẩn chương · 0,5đ/câu</span>
+          </button>
+          <button type="button" class="qm-card is-lecture" id="home-all-lecture">
+            <span class="qm-badge">Cô chốt video</span>
+            <strong>Câu cô chọn · 6 chương</strong>
+            <span id="home-lecture-sub">48 câu cô chốt · 0/48 đã đúng</span>
+          </button>
+          <button type="button" class="qm-card is-leak" id="home-all-leak">
+            <span class="qm-badge">Đề Leak NEU</span>
+            <strong>Đề Leak · 6 chương</strong>
+            <span id="home-leak-sub">38 câu đề NEU · 0/38 đã đúng</span>
+          </button>
+        </div>
+      </section>
+
       <div class="setup">
         <section class="panel">
           <h2>Luyện chương</h2>
@@ -2494,6 +2675,7 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
               <option value="5">5 câu</option>
               <option value="unseen" id="unseen-option">Câu chưa làm / làm sai</option>
               <option value="lecture" id="lecture-option">Câu cô gợi</option>
+              <option value="neu" id="neu-option">Câu Đề Leak NEU</option>
               <option value="ext" id="ext-option">Câu Giáo trình & Đề NEU</option>
             </select>
             <div class="control-btns">
@@ -2557,6 +2739,7 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
         <div class="filter-chips" role="group" aria-label="Lọc theo nguồn">
           <button type="button" class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
           <button type="button" class="chip" data-filter="lecture" aria-pressed="false">Cô gợi</button>
+          <button type="button" class="chip" data-filter="neu" aria-pressed="false">Đề Leak NEU</button>
           <button type="button" class="chip" data-filter="ext" aria-pressed="false">Giáo trình & NEU</button>
           <button type="button" class="chip" data-filter="slide" aria-pressed="false">Slide gốc</button>
           <button type="button" class="chip" data-filter="wrong" aria-pressed="false">Làm sai</button>
@@ -2578,6 +2761,7 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
         <div class="progress-line">
           <strong id="quiz-progress-text"></strong>
           <div class="question-context">
+            <span class="tag-pill tag-timer" id="quiz-timer" hidden></span>
             <span class="tag-pill tag-lecture" id="quiz-lecture" hidden></span>
             <span class="tag-pill" id="quiz-source-tag" hidden></span>
             <span id="quiz-topic"></span>
@@ -2721,8 +2905,10 @@ button, a, summary, .chip, .syl-chip, .tab-btn, .answer {
   </div>
   <p class="mts-section-label">Luyện nhanh &amp; Thi thử</p>
   <div class="mts-grid">
-    <button type="button" class="mts-card" id="mts-mixed"><strong>Thi thử 6 câu</strong><span>1 câu/chương · 0,5đ/câu</span></button>
+    <button type="button" class="mts-card" id="mts-mixed"><strong>Thi thử 6 câu xáo trộn</strong><span>1 câu/chương · Ẩn chương · 3đ</span></button>
     <button type="button" class="mts-card" id="mts-full-review"><strong>Tổng ôn 18 câu</strong><span>3 câu/chương · Giải thích ngay</span></button>
+    <button type="button" class="mts-card is-gold" id="mts-all-lecture"><strong>Câu cô chọn · 6 chương</strong><span id="mts-lecture-sub">48 câu cô chốt · 0/48 đúng</span></button>
+    <button type="button" class="mts-card is-leak" id="mts-all-leak"><strong>Đề Leak · 6 chương</strong><span id="mts-leak-sub">38 câu đề NEU · 0/38 đúng</span></button>
     <button type="button" class="mts-card" id="mts-sample-1"><strong>Đề mẫu 1</strong><span>ABC Hotel · 3 câu + EN</span></button>
     <button type="button" class="mts-card" id="mts-sample-2"><strong>Đề mẫu 2</strong><span>ABC Manufacturing · 3 câu + EN</span></button>
     <button type="button" class="mts-card is-wide is-wrong" id="mts-all-wrong" disabled><strong>Ôn lại câu sai (Tất cả chương)</strong><span id="mts-wrong-total">0 câu cần ôn</span></button>
@@ -2828,6 +3014,8 @@ let activeGuideTab = "summary";
 let browseFilter = "all";
 let browseShowAns = true;
 let browseSearch = "";
+let lastMixedIds = Array.isArray(saved.lastMixedIds) ? saved.lastMixedIds : [];
+let examTimerHandle = null;
 
 const syllabusData = JSON.parse(document.getElementById("syllabus-data").textContent);
 const bookFile = inOutputFolder
@@ -3369,7 +3557,7 @@ if ($("open-essays-pdf")) $("open-essays-pdf").href = encodeURI(essaysPdfFile);
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ latest, chapter: chapterIndex, session, langMode, syllabusDone, vocabLookup }));
+    localStorage.setItem(storageKey, JSON.stringify({ latest, chapter: chapterIndex, session, langMode, syllabusDone, vocabLookup, lastMixedIds }));
   } catch { /* usable without storage */ }
 }
 
@@ -3380,8 +3568,71 @@ function make(tag, value, className) {
   return node;
 }
 
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function formatDurationVi(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}p ${String(r).padStart(2, "0")}s` : `${r}s`;
+}
+
+function stopExamTimer() {
+  if (examTimerHandle) {
+    clearInterval(examTimerHandle);
+    examTimerHandle = null;
+  }
+}
+
+function syncExamTimer() {
+  stopExamTimer();
+  const el = $("quiz-timer");
+  if (!el) return;
+  const active = currentStage === "quiz" && session && session.mode === "mixed" && !session.finished;
+  if (!active) {
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  el.textContent = `⏱ ${formatClock(session.elapsedSec || 0)}`;
+  examTimerHandle = setInterval(() => {
+    if (currentStage !== "quiz" || !session || session.mode !== "mixed" || session.finished) {
+      stopExamTimer();
+      return;
+    }
+    session.elapsedSec = (session.elapsedSec || 0) + 1;
+    el.textContent = `⏱ ${formatClock(session.elapsedSec)}`;
+    if (session.elapsedSec % 5 === 0) save();
+  }, 1000);
+}
+
+function updateCrossChapterCounters() {
+  const lecAll = bank.filter(q => Boolean(q.lectureTime));
+  const lecOk = lecAll.filter(q => latest[q.id] === true).length;
+  const leakAll = bank.filter(q => q.tag === "neu");
+  const leakOk = leakAll.filter(q => latest[q.id] === true).length;
+
+  const lecTextHome = `${lecAll.length} câu cô chốt · ${lecOk}/${lecAll.length} đã đúng`;
+  const lecTextShort = `${lecAll.length} câu cô chốt · ${lecOk}/${lecAll.length} đúng`;
+  const leakTextHome = `${leakAll.length} câu đề NEU · ${leakOk}/${leakAll.length} đã đúng`;
+  const leakTextShort = `${leakAll.length} câu đề NEU · ${leakOk}/${leakAll.length} đúng`;
+
+  if ($("home-lecture-sub")) $("home-lecture-sub").textContent = lecTextHome;
+  if ($("all-lecture-sub")) $("all-lecture-sub").textContent = lecTextShort;
+  if ($("mts-lecture-sub")) $("mts-lecture-sub").textContent = lecTextShort;
+  if ($("home-leak-sub")) $("home-leak-sub").textContent = leakTextHome;
+  if ($("all-leak-sub")) $("all-leak-sub").textContent = leakTextShort;
+  if ($("mts-leak-sub")) $("mts-leak-sub").textContent = leakTextShort;
+}
+
 function show(stage) {
   currentStage = stage;
+  if (stage !== "quiz") stopExamTimer();
   $("shell").dataset.stage = stage;
   document.body.dataset.stage = stage;
   $("home").hidden = stage !== "home";
@@ -3662,6 +3913,7 @@ function renderSidebar() {
   if ($("mbn-wrong-dot")) $("mbn-wrong-dot").hidden = wrongCount === 0;
   const sylBtn = $("open-syllabus");
   if (sylBtn) sylBtn.classList.toggle("is-active", currentStage === "syllabus");
+  updateCrossChapterCounters();
   renderMobileChapters();
   syncMobileLinks();
   refreshSyllabusCounters();
@@ -3806,6 +4058,7 @@ function renderHome(focus = false) {
   const wrongInCh = questions.filter(q => latest[q.id] === false).length;
   const unseenInCh = questions.filter(q => latest[q.id] !== true).length;
   const lecCount = questions.filter(q => q.lectureTime).length;
+  const neuCount = questions.filter(q => q.tag === "neu").length;
   const extCount = questions.filter(isExtQuestion).length;
 
   $("chapter-label").textContent = "Chương " + String(chapterIndex + 1).padStart(2, "0");
@@ -3839,6 +4092,7 @@ function renderHome(focus = false) {
   $("all-option").textContent = `Tất cả (${questions.length} câu)`;
   $("unseen-option").textContent = `Câu chưa làm / làm sai (${unseenInCh})`;
   $("lecture-option").textContent = `Câu cô gợi (${lecCount})`;
+  if ($("neu-option")) $("neu-option").textContent = `Câu Đề Leak NEU (${neuCount})`;
   $("ext-option").textContent = `Câu Giáo trình & Đề NEU (${extCount})`;
 
   $("chapter-done").textContent = `${done}/${questions.length} đã làm`;
@@ -3870,6 +4124,7 @@ function getFilteredBrowseQuestions() {
   const kw = browseSearch.trim().toLowerCase();
   return pool.filter(q => {
     if (browseFilter === "lecture" && !q.lectureTime) return false;
+    if (browseFilter === "neu" && q.tag !== "neu") return false;
     if (browseFilter === "ext" && !isExtQuestion(q)) return false;
     if (browseFilter === "slide" && q.tag !== "slide") return false;
     if (browseFilter === "wrong" && latest[q.id] !== false) return false;
@@ -3994,9 +4249,10 @@ function startSession(questions, mode, label) {
     alert("Không có câu hỏi nào phù hợp với lựa chọn này!");
     return;
   }
+  stopExamTimer();
   const fixedOrder = mode === "sample";
   session = {
-    mode, label, index: 0, finished: false,
+    mode, label, index: 0, finished: false, elapsedSec: 0,
     items: (fixedOrder ? questions : shuffle(questions)).map(q => ({
       id: q.id, order: fixedOrder ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]), answer: null,
     })),
@@ -4013,17 +4269,35 @@ function startChapter() {
   if (setting === "all") startSession(group, "study", `${chTitle} · Tất cả`);
   else if (setting === "unseen") startSession(group.filter(q => latest[q.id] !== true), "study", `${chTitle} · Chưa thuộc`);
   else if (setting === "lecture") startSession(group.filter(q => q.lectureTime), "lecture", `${chTitle} · Câu cô gợi`);
+  else if (setting === "neu") startSession(group.filter(q => q.tag === "neu"), "neu", `${chTitle} · Đề Leak NEU`);
   else if (setting === "ext") startSession(group.filter(isExtQuestion), "study", `${chTitle} · Giáo trình & NEU`);
   else startSession(shuffle(group).slice(0, Number(setting)), "study", chTitle);
 }
 
 function startMixed() {
-  startSession(groups.map(group => shuffle(group)[0]), "mixed", "Thi thử 6 câu · Ch.1-6");
+  const prevSet = new Set(lastMixedIds);
+  const picked = groups.map(group => {
+    const fresh = group.filter(q => !prevSet.has(q.id));
+    const pool = fresh.length ? fresh : group;
+    return shuffle(pool)[0];
+  });
+  lastMixedIds = picked.map(q => q.id);
+  startSession(picked, "mixed", "Thi thử 6 câu xáo trộn · Ch.1-6");
+}
+
+function startAllLecture() {
+  const pool = bank.filter(q => Boolean(q.lectureTime));
+  startSession(pool, "lecture-all", "Câu cô chọn · Tổng 6 chương");
+}
+
+function startAllLeak() {
+  const pool = bank.filter(q => q.tag === "neu");
+  startSession(pool, "leak-all", "Đề Leak NEU · Tổng 6 chương");
 }
 
 function startFullReview() {
   const picked = groups.flatMap(group => shuffle(group).slice(0, 3));
-  startSession(picked, "study", "Tổng ôn 18 câu · Ch.1-6");
+  startSession(picked, "full-review", "Tổng ôn 18 câu · Ch.1-6");
 }
 
 function startSample(version) {
@@ -4078,15 +4352,23 @@ function renderQuestion(focus = false) {
   const inExam = isSample || session.mode === "mixed";
   const correct = correctChoice(question);
 
+  const isMixed = session.mode === "mixed";
   $("quiz-mode").textContent = session.label;
   $("quiz-progress-text").textContent = `Câu ${session.index + 1} / ${session.items.length}`;
-  $("quiz-topic").textContent = `Chương ${question.chapter + 1} · #${question.id}`;
-  $("quiz-lecture").textContent = question.lectureTime ? `Cô gợi · ${question.lectureTime}` : "";
-  $("quiz-lecture").hidden = !question.lectureTime;
-  const sInfo = sourceTagInfo(question);
-  $("quiz-source-tag").textContent = sInfo.text;
-  $("quiz-source-tag").className = "tag-pill " + sInfo.cls;
-  $("quiz-source-tag").hidden = false;
+  if (isMixed) {
+    $("quiz-topic").textContent = "Thi thử · Ẩn chương";
+    $("quiz-lecture").hidden = true;
+    $("quiz-source-tag").hidden = true;
+  } else {
+    $("quiz-topic").textContent = `Chương ${question.chapter + 1} · #${question.id}`;
+    $("quiz-lecture").textContent = question.lectureTime ? `Cô gợi · ${question.lectureTime}` : "";
+    $("quiz-lecture").hidden = !question.lectureTime;
+    const sInfo = sourceTagInfo(question);
+    $("quiz-source-tag").textContent = sInfo.text;
+    $("quiz-source-tag").className = "tag-pill " + sInfo.cls;
+    $("quiz-source-tag").hidden = false;
+  }
+  syncExamTimer();
 
   $("quiz-progress").max = session.items.length;
   $("quiz-progress").value = session.items.filter(row => row.answer !== null).length;
@@ -4217,6 +4499,7 @@ function advance() {
 }
 
 function renderResult(focus = false) {
+  stopExamTimer();
   updateLangButtons();
   show("result");
   const total = session.items.length;
@@ -4231,9 +4514,10 @@ function renderResult(focus = false) {
   $("result-details").textContent = sample
     ? "lựa chọn đúng · Đối chiếu lời giải tự luận với bài mẫu bên dưới"
     : exam
-      ? `${correct}/${total} câu đúng · 0,5 điểm/câu`
+      ? `${correct}/${total} câu đúng · 0,5 điểm/câu${session.elapsedSec ? " · Thời gian: " + formatDurationVi(session.elapsedSec) : ""}`
       : `câu đúng (${Math.round((correct / total) * 100)}%)`;
   $("retry").hidden = sample || correct === total;
+  $("again").textContent = exam ? "Tạo đề 6 câu mới" : "Làm lượt mới";
 
   const guide = $("sample-guide");
   guide.hidden = !sample;
@@ -4256,6 +4540,9 @@ function renderResult(focus = false) {
       const pSpan = make("span", `${index + 1}. ${q.prompt}`);
       pSpan.lang = "en";
       summary.append(pSpan);
+    }
+    if (["mixed", "lecture-all", "leak-all", "full-review", "retry"].includes(session.mode)) {
+      summary.append(make("span", `Ch.${q.chapter + 1}`, "tag-pill tag-ch"));
     }
     const sInfo = sourceTagInfo(q);
     summary.append(make("span", sInfo.text, "tag-pill " + sInfo.cls));
@@ -4359,6 +4646,11 @@ $("browse-practice-filtered").addEventListener("click", () => {
 });
 
 $("mixed").addEventListener("click", startMixed);
+if ($("home-mixed")) $("home-mixed").addEventListener("click", startMixed);
+if ($("all-lecture")) $("all-lecture").addEventListener("click", startAllLecture);
+if ($("home-all-lecture")) $("home-all-lecture").addEventListener("click", startAllLecture);
+if ($("all-leak")) $("all-leak").addEventListener("click", startAllLeak);
+if ($("home-all-leak")) $("home-all-leak").addEventListener("click", startAllLeak);
 $("full-review").addEventListener("click", startFullReview);
 for (const version of [1, 2]) $("sample-" + version).addEventListener("click", () => startSample(version));
 
@@ -4373,8 +4665,10 @@ $("all-wrong").addEventListener("click", () => startSession(wrongQuestions(), "r
 $("chapter-wrong-btn").addEventListener("click", () => startSession(wrongQuestions(chapterIndex), "retry", `${chapters[chapterIndex].title} · Ôn câu sai`));
 $("reset-progress").addEventListener("click", () => {
   if (!confirm("Bạn có chắc muốn xóa toàn bộ tiến độ làm bài, lượt đang làm dở và đánh dấu đề cương không?")) return;
+  stopExamTimer();
   latest = {};
   syllabusDone = {};
+  lastMixedIds = [];
   session = null;
   selected = null;
   save();
@@ -4402,8 +4696,11 @@ $("retry").addEventListener("click", () => {
 });
 $("again").addEventListener("click", () => {
   if (session.mode === "mixed") startMixed();
+  else if (session.mode === "lecture-all") startAllLecture();
+  else if (session.mode === "leak-all") startAllLeak();
+  else if (session.mode === "full-review") startFullReview();
   else if (session.mode === "sample") startSample(byId.get(session.items[0].id).sample);
-  else if (session.mode === "retry" || session.mode === "lecture") {
+  else if (session.mode === "retry" || session.mode === "lecture" || session.mode === "neu") {
     startSession(session.items.map(item => byId.get(item.id)), session.mode, session.label);
   } else {
     startSession(shuffle(groups[byId.get(session.items[0].id).chapter]).slice(0, session.items.length), "study", session.label);
@@ -4881,6 +5178,8 @@ if ($("mts-close")) $("mts-close").addEventListener("click", closeMobileTools);
 if ($("mobile-tools-backdrop")) $("mobile-tools-backdrop").addEventListener("click", closeMobileTools);
 if ($("mts-mixed")) $("mts-mixed").addEventListener("click", () => { closeMobileTools(); startMixed(); });
 if ($("mts-full-review")) $("mts-full-review").addEventListener("click", () => { closeMobileTools(); startFullReview(); });
+if ($("mts-all-lecture")) $("mts-all-lecture").addEventListener("click", () => { closeMobileTools(); startAllLecture(); });
+if ($("mts-all-leak")) $("mts-all-leak").addEventListener("click", () => { closeMobileTools(); startAllLeak(); });
 if ($("mts-sample-1")) $("mts-sample-1").addEventListener("click", () => { closeMobileTools(); startSample(1); });
 if ($("mts-sample-2")) $("mts-sample-2").addEventListener("click", () => { closeMobileTools(); startSample(2); });
 if ($("mts-all-wrong")) $("mts-all-wrong").addEventListener("click", () => { closeMobileTools(); $("all-wrong").click(); });
